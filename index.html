@@ -33,7 +33,7 @@ body{font-family:'Vazirmatn',Tahoma,sans-serif;background:radial-gradient(circle
 .poem div{margin:0}.poem .gap{height:8px}
 .sign{text-align:left;font-weight:600;color:#c8102e}
 #mute{position:fixed;z-index:6;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;background:rgba(255,255,255,.2);border:0;color:#fff;font-size:20px;width:42px;height:42px;border-radius:50%;display:none}
-#enter{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 30%,var(--bg2),var(--bg1));cursor:pointer;transition:opacity .9s}
+#enter{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12vh;gap:10px;background:linear-gradient(rgba(60,0,15,.35),rgba(60,0,15,.7)),url(photo.jpg) center/cover no-repeat,var(--bg1);cursor:pointer;transition:opacity .9s;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 #enter.hide{opacity:0;pointer-events:none}
 #enter .big{font-size:64px;animation:beat 1.4s ease-in-out infinite}
 @keyframes beat{50%{transform:scale(1.15)}}
