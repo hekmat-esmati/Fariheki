@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fariheki ♥</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#6b0015;--bg2:#c8102e;--paper:#fff6ee;--ink:#5a1020;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:'Vazirmatn',Tahoma,sans-serif;background:radial-gradient(circle at 50% 30%,var(--bg2),var(--bg1));color:#fff;overflow:hidden;position:relative}
+.heart{position:fixed;bottom:-40px;opacity:.5;animation:rise linear forwards;pointer-events:none;z-index:0}
+@keyframes rise{to{transform:translateY(-110vh) rotate(20deg);opacity:0}}
+#stage{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity .8s,transform .8s}
+#stage.gone{opacity:0;transform:translateY(40px);pointer-events:none}
+.hint{font-size:17px;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.env{position:relative;width:min(300px,78vw);height:min(200px,52vw);cursor:pointer;filter:drop-shadow(0 12px 24px rgba(0,0,0,.4));animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.env .back{position:absolute;inset:0;background:#e63950;border-radius:8px}
+.env .front{position:absolute;inset:0;border-radius:8px;background:#d62a45;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.env .flap{position:absolute;top:0;left:0;right:0;height:60%;background:#f04a63;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:3}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.seal{position:absolute;top:46%;left:50%;transform:translate(-50%,-50%);font-size:34px;z-index:4;transition:opacity .4s}
+.env.open .seal{opacity:0}
+#letter{position:fixed;z-index:5;left:50%;top:50%;width:min(92vw,470px);max-height:86vh;transform:translate(-50%,-40%) scale(.6);opacity:0;pointer-events:none;transition:opacity .9s,transform .9s;background:var(--paper);color:var(--ink);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.5);padding:26px 22px;overflow-y:auto;line-height:2;font-size:16.5px}
+#letter.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+#letter h2{margin:0 0 10px;font-size:22px;color:#c8102e;text-align:center}
+#letter p{margin:0 0 12px}
+.poem{margin:16px 0;padding:14px 12px;border-radius:10px;background:#ffe3e6;text-align:center;line-height:2.1;font-size:16px;color:#8a1230}
+.poem div{margin:0}.poem .gap{height:8px}
+.sign{text-align:left;font-weight:600;color:#c8102e}
+#mute{position:fixed;z-index:6;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;background:rgba(255,255,255,.2);border:0;color:#fff;font-size:20px;width:42px;height:42px;border-radius:50%;display:none}
+#enter{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 30%,var(--bg2),var(--bg1));cursor:pointer;transition:opacity .9s}
+#enter.hide{opacity:0;pointer-events:none}
+#enter .big{font-size:64px;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+#enter .title{font-size:30px;font-weight:600;letter-spacing:2px}
+#enter .tap{font-size:16px;opacity:.85;animation:pulse 1.8s ease-in-out infinite}
+</style>
+</head>
+<body>
+<button id="mute" aria-label="music">🔊</button>
+<audio id="intro" src="in_site.mp3" loop preload="auto"></audio>
+<audio id="letterAudio" src="opening_letter.mp3" loop preload="auto"></audio>
+<div id="enter"><div class="big">❤️</div><div class="title">Fariheki</div><div class="tap">برای ورود ضربه بزن</div></div>
+<div id="stage">
+  <div class="hint">یه نامه برات دارم… روش بزن ♥</div>
+  <div class="env" id="env">
+    <div class="back"></div><div class="front"></div><div class="flap"></div><div class="seal">❤️</div>
+  </div>
+</div>
+<div id="letter">
+  <h2>برای فرزانه‌ی عزیزترینم ♥</h2>
+  <p>عشقم، امشب می‌خوام یه چیزی رو بهت بگم که شاید هیچ‌وقت درست نگفتم. از آشناییمون ۱۰۶ روز گذشته و هر روز بیشتر از دیروز عاشقتم. هیچ‌وقت فکر نمی‌کردم یه نفر بتونه این‌قدر زود و این‌قدر عمیق بشه خونه‌ی دلم. خیلی خوشحالم که اون روز اومدی تا با هم آشنا بشیم. تو بهترین موجودی هستی که یه آدم می‌تونه توی زندگیش داشته باشه و باهاش زندگیشو بسازه.</p>
+  <p>همیشه می‌پرسیدی چی شد که عاشقت شدم؛ حالا اینجا می‌خوام بهت بگم. وقتی اومدی، واقعاً عاشق قیافت شدم و کم‌کم و روز‌به‌روز وابسته‌تر شدم. و بعد فهمیدم زیباتر از قیافت، اخلاقته؛ اون دختر کوچولوی درونته که هربار منو می‌بینه ذوق می‌کنه و دلم رو آب می‌کنه.</p>
+  <p>اولین باری که دیدمت فهمیدم تو همونی هستی که می‌خوام. از رفتارت، از پریدن‌هات، از ذوق‌هات… وقتی بغلم کردی ناخودآگاه سرتو می‌بوسیدم و می‌بوییدم، و توی همون لحظه فهمیدم که آره، من عاشقتم فرزانه.</p>
+  <div class="poem">
+    <div>تو آمدی و دلم خانه شد</div><div>دل از غم دنیا بیگانه شد</div><div class="gap"></div>
+    <div>صد و شش روز است که هر صبح و شب</div><div>نام تو شد ورد دلم بی‌سبب</div><div class="gap"></div>
+    <div>وقتی ز ذوق و ز شادی جَهی</div><div>در بغل من دل و جان می‌نهی</div><div class="gap"></div>
+    <div>بوسه نهادم به سرت ناگهان</div><div>دانستم ای دوست تویی جاودان</div><div class="gap"></div>
+    <div>فرزانه‌ی من، تا ابد با منی</div><div>جان و دلم، هستی و روشنی</div>
+  </div>
+  <p>دوستت دارم، همیشه‌ی زندگیم ♥️ و قول می‌دم هر روز کاری کنم که از انتخابت پشیمون نشی.</p>
+  <p class="sign">از طرف حکمتِ تو</p>
+</div>
+<script>
+(function(){
+  var syms=['❤','♥','💕','💗'];
+  function spawn(){
+    var h=document.createElement('span');
+    h.className='heart';
+    h.textContent=syms[Math.floor(Math.random()*syms.length)];
+    h.style.left=Math.random()*100+'vw';
+    h.style.fontSize=(14+Math.random()*22)+'px';
+    h.style.animationDuration=(6+Math.random()*6)+'s';
+    document.body.appendChild(h);
+    setTimeout(function(){h.remove()},13000);
+  }
+  setInterval(spawn,700);
+
+  var intro=document.getElementById('intro'),letterA=document.getElementById('letterAudio');
+  var muteBtn=document.getElementById('mute'),env=document.getElementById('env');
+  var muted=false,opened=false;
+  intro.volume=0.7;letterA.volume=0.85;
+
+  function fadeOut(a){
+    var v=a.volume;
+    var f=setInterval(function(){
+      v-=0.07;
+      if(v<=0){clearInterval(f);a.pause();a.currentTime=0;a.volume=0.7;}
+      else a.volume=v;
+    },100);
+  }
+  function safePlay(a){
+    try{var p=a.play();if(p&&p.catch)p.catch(function(){});}catch(e){}
+  }
+
+  // 1) entering the site: tap -> intro music starts
+  document.getElementById('enter').addEventListener('click',function(){
+    this.classList.add('hide');
+    muteBtn.style.display='block';
+    safePlay(intro);
+  });
+
+  // 2) opening the letter: intro fades out, letter music starts
+  env.addEventListener('click',function(){
+    if(opened)return;
+    opened=true;
+    fadeOut(intro);
+    letterA.currentTime=0;
+    safePlay(letterA);
+    env.classList.add('open');
+    setTimeout(function(){document.getElementById('stage').classList.add('gone')},700);
+    setTimeout(function(){document.getElementById('letter').classList.add('show')},1100);
+  });
+
+  muteBtn.addEventListener('click',function(){
+    muted=!muted;
+    intro.muted=muted;letterA.muted=muted;
+    muteBtn.textContent=muted?'🔇':'🔊';
+  });
+})();
+</script>
+</body>
+</html>
